@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>UrlShorty</title>
+        <link rel="stylesheet" href="css/styles.css" />
+    </head>
+    <body>
+        <main class="app">
+            <section class="hero">
+                <p class="eyebrow">UrlShorty</p>
+                <h1>Shorten links quickly.</h1>
+                <p class="hero-text">
+                    Paste a long URL and generate a clean short link using the
+                    UrlShorty API.
+                </p>
+            </section>
+
+            <section class="card">
+                <form class="url-form">
+                    <label for="originalUrl">Long URL</label>
+                    <input
+                        id="originalUrl"
+                        name="originalUrl"
+                        type="url"
+                        placeholder="https://example.com"
+                        required
+                    />
+                    <button type="submit">Create Short URL</button>
+                </form>
+            </section>
+        </main>
+    </body>
+</html>
