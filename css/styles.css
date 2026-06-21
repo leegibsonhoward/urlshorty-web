@@ -1,19 +1,49 @@
-* {
+/* ==========
+   Theme
+========== */
+
+:root {
+  --background: #f4f6f8;
+  --surface: #ffffff;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --border: #d1d5db;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+
+  --radius: 1rem;
+}
+
+/* ==========
+   Reset
+========== */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background: var(--background);
+  color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
-  background: #f4f6f8;
-  color: #111827;
 }
+
+/* ==========
+   Layout
+========== */
 
 .app {
   width: min(100% - 2rem, 720px);
   margin: 0 auto;
   padding: 3rem 0;
 }
+
+/* ==========
+   Hero
+========== */
 
 .eyebrow {
   margin: 0 0 0.5rem;
@@ -28,15 +58,23 @@ h1 {
 
 .hero-text {
   margin: 0 0 2rem;
-  color: #4b5563;
+  color: var(--text-muted);
   line-height: 1.6;
 }
 
+/* ==========
+   Card
+========== */
+
 .card {
-  padding: 1.25rem;
-  border-radius: 1rem;
-  background: #ffffff;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.5rem;
 }
+
+/* ==========
+   Form
+========== */
 
 .url-form {
   display: grid;
@@ -56,14 +94,18 @@ button {
 
 input {
   padding: 0.9rem 1rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--border);
 }
 
 button {
   padding: 0.9rem 1rem;
-  border: 0;
-  background: #2563eb;
-  color: #ffffff;
+  border: none;
+  background: var(--primary);
+  color: white;
   font-weight: 700;
   cursor: pointer;
+}
+
+button:hover {
+  background: var(--primary-hover);
 }
