@@ -1,5 +1,6 @@
 const urlForm = document.querySelector(".url-form");
 const originalUrlInput = document.querySelector("#originalUrl");
+const submitButton = document.querySelector(".submit-button");
 
 /**
  * Handles the URL form submission.
@@ -11,17 +12,19 @@ async function handleUrlFormSubmit(event) {
 
   const originalUrl = originalUrlInput.value.trim();
 
+  submitButton.textContent = "Creating...";
+  submitButton.disabled = true;
+
   try {
     const shortUrl = await createShortUrl(originalUrl);
 
     displayShortUrl(shortUrl);
-  
   } catch (error) {
-    
     console.error(error);
-  
+  } finally {
+    submitButton.textContent = "Create Short URL";
+    submitButton.disabled = false;
   }
-
 }
 
 urlForm.addEventListener("submit", handleUrlFormSubmit);
