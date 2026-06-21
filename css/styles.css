@@ -15,6 +15,22 @@
 }
 
 /* ==========
+   Dark Theme
+========== */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #111827;
+    --surface: #1f2937;
+    --text: #f9fafb;
+    --text-muted: #9ca3af;
+    --border: #374151;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+  }
+}
+
+/* ==========
    Reset
 ========== */
 
