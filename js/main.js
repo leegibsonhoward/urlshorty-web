@@ -14,7 +14,7 @@ async function handleUrlFormSubmit(event) {
   try {
     const shortUrl = await createShortUrl(originalUrl);
 
-    console.log("Created short URL:", shortUrl);
+    displayShortUrl(shortUrl);
   
   } catch (error) {
     

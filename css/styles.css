@@ -125,3 +125,16 @@ button {
 button:hover {
   background: var(--primary-hover);
 }
+
+/* ==========
+   Result
+========== */
+
+.result-card {
+  margin-top: 1rem;
+}
+
+.result {
+  color: var(--text-muted);
+  word-break: break-all;
+}
