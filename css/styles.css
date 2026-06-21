@@ -138,3 +138,12 @@ button:hover {
   color: var(--text-muted);
   word-break: break-all;
 }
+
+.result-content {
+  display: grid;
+  gap: 1rem;
+}
+
+.copy-button {
+  width: auto;
+}
