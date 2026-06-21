@@ -6,12 +6,22 @@ const originalUrlInput = document.querySelector("#originalUrl");
  *
  * @param {SubmitEvent} event - The form submission event.
  */
-function handleUrlFormSubmit(event) {
+async function handleUrlFormSubmit(event) {
   event.preventDefault();
 
   const originalUrl = originalUrlInput.value.trim();
 
-  console.log("Submitted URL:", originalUrl);
+  try {
+    const shortUrl = await createShortUrl(originalUrl);
+
+    console.log("Created short URL:", shortUrl);
+  
+  } catch (error) {
+    
+    console.error(error);
+  
+  }
+
 }
 
 urlForm.addEventListener("submit", handleUrlFormSubmit);
