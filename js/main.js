@@ -3,14 +3,57 @@ const originalUrlInput = document.querySelector("#originalUrl");
 const submitButton = document.querySelector(".submit-button");
 
 /**
- * Handles the URL form submission.
+ * Adds https:// to a URL when no protocol is provided.
  *
- * @param {SubmitEvent} event - The form submission event.
+ * @param {string} value - The URL entered by the user.
+ * @returns {string} The normalized URL.
  */
+function normalizeUrl(value) {
+  const trimmedValue = value.trim();
+
+  if (
+    trimmedValue.startsWith("http://") ||
+    trimmedValue.startsWith("https://")
+  ) {
+    return trimmedValue;
+  }
+
+  return `https://${trimmedValue}`;
+}
+
+/**
+ * Checks whether a value is a valid HTTP or HTTPS URL with a hostname.
+ *
+ * @param {string} value - The URL to validate.
+ * @returns {boolean} True if the URL is valid.
+ */
+function isValidUrl(value) {
+  try {
+    const url = new URL(value);
+
+    return (
+      (url.protocol === "http:" || url.protocol === "https:") &&
+      url.hostname.includes(".")
+    );
+  } catch {
+    return false;
+  }
+}
+
 async function handleUrlFormSubmit(event) {
   event.preventDefault();
 
-  const originalUrl = originalUrlInput.value.trim();
+  let originalUrl = originalUrlInput.value.trim();
+
+  clearError();
+
+  originalUrl = normalizeUrl(originalUrl);
+
+  if (!isValidUrl(originalUrl)) {
+    displayError("Please enter a valid URL.");
+
+    return;
+  }
 
   submitButton.textContent = "Creating...";
   submitButton.disabled = true;
@@ -20,7 +63,7 @@ async function handleUrlFormSubmit(event) {
 
     displayShortUrl(shortUrl);
   } catch (error) {
-    console.error(error);
+    displayError("Unable to create short URL. Please try again.");
   } finally {
     submitButton.textContent = "Create Short URL";
     submitButton.disabled = false;

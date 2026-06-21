@@ -4,6 +4,9 @@
  * @param {object} shortUrl - The created URL object.
  */
 function displayShortUrl(shortUrl) {
+  
+  clearError();
+  
   const resultElement = document.querySelector("#result");
 
   resultElement.innerHTML = `
@@ -61,4 +64,27 @@ async function handleCopyButtonClick(event) {
     button.textContent = "Copy";
     button.disabled = false;
   }, 4000);
+}
+
+/**
+ * Displays an error message.
+ *
+ * @param {string} message - The message to display.
+ */
+function displayError(message) {
+  const errorCard = document.querySelector(".error-card");
+  const errorMessage = document.querySelector("#error-message");
+
+  errorMessage.textContent = message;
+
+  errorCard.classList.remove("hidden");
+}
+
+/**
+ * Hides the error message.
+ */
+function clearError() {
+  const errorCard = document.querySelector(".error-card");
+
+  errorCard.classList.add("hidden");
 }
